@@ -1,0 +1,18 @@
+width: 2560
+height: 1440
+fx: 1018.157973335
+fy: 572.713860001
+cx: 1280.000000000
+cy: 720.000000000
+distortion:
+  k1: 0.0
+  k2: 0.0
+  p1: 0.0
+  p2: 0.0
+  k3: 0.0
+fov_degrees:
+  value: 103.0
+  axis: horizontal
+notes:
+  - Pinhole intrinsics derived from resolution + FOV.
+  - Game renderers typically have zero lens distortion; we store zeros.

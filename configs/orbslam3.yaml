@@ -1,0 +1,32 @@
+# save as settings_overwatch_1080p.yaml
+%YAML:1.0
+
+# --- Camera ---
+Camera.type: "PinHole"          # ORB-SLAM3 expects this string
+Camera.fps: 60.0                # set to your capture fps
+Camera.width: 1920              # MUST match actual feed
+Camera.height: 1080
+
+# Intrinsics (initial guess). If Overwatch FOV is ~103° horizontal at 1920x1080:
+# fx = fy = (width / (2 * tan(hfov/2))) ~= 1920 / (2*tan(103°/2)) ≈ 1131
+Camera.fx: 1131.0
+Camera.fy: 1131.0
+Camera.cx: 960.0                # width/2
+Camera.cy: 540.0                # height/2
+
+# Assume no distortion for game render
+Camera.k1: 0.0
+Camera.k2: 0.0
+Camera.p1: 0.0
+Camera.p2: 0.0
+
+Camera.RGB: 1                   # our frames are BGR->treated as color
+
+# --- ORB extractor (tweak nFeatures up a bit for rich scenes) ---
+ORBextractor.nFeatures: 2000
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+# --- Viewer/UI (bridge sets use_viewer=False; this section is harmless) ---

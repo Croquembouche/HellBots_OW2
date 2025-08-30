@@ -1,0 +1,13 @@
+build/
+.idea/
+.venv/
+.vscode/
+slam_bridge/build/
+third_party/ORB_SLAM3/build/
+third_party/ORB_SLAM3/lib/
+.idea/HellBots.iml
+.idea/inspectionProfiles/profiles_settings.xml
+.idea/misc.xml
+.idea/modules.xml
+.idea/vcs.xml
+.idea/workspace.xml
