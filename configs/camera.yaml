@@ -1,18 +1,30 @@
-width: 2560
-height: 1440
-fx: 1018.157973335
-fy: 572.713860001
-cx: 1280.000000000
-cy: 720.000000000
-distortion:
-  k1: 0.0
-  k2: 0.0
-  p1: 0.0
-  p2: 0.0
-  k3: 0.0
-fov_degrees:
-  value: 103.0
-  axis: horizontal
-notes:
-  - Pinhole intrinsics derived from resolution + FOV.
-  - Game renderers typically have zero lens distortion; we store zeros.
+%YAML:1.0
+Camera.type: "PinHole"
+
+# --- image size (must match what you pass to track_monocular) ---
+Camera.width: 2560
+Camera.height: 1440
+Camera.fps: 60.0
+
+# --- intrinsics (from your file) ---
+Camera.fx: 1018.157973335
+Camera.fy: 572.713860001
+Camera.cx: 1280.000000000
+Camera.cy: 720.000000000
+
+# --- distortion (game render: zero) ---
+Camera.k1: 0.0
+Camera.k2: 0.0
+Camera.p1: 0.0
+Camera.p2: 0.0
+Camera.k3: 0.0
+
+# 0 = BGR (OpenCV default), 1 = RGB
+Camera.RGB: 0
+
+# --- ORB extractor defaults ---
+ORBextractor.nFeatures: 2000
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7

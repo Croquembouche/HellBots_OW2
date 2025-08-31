@@ -11,6 +11,12 @@ VCPKG_BIN = Path(r"C:\vcpkg\installed\x64-windows\bin")
 os.add_dll_directory(str(ORB / r"build\Release"))
 os.add_dll_directory(str(VCPKG_BIN))
 
+# Where the .pyd lives
+sys.path.insert(0, r"C:\Users\William He\PycharmProjects\HellBots\slam_bridge\build\Release")
+
+import slam_bridge
+print("loaded:", slam_bridge)
+
 from slam_bridge import SlamSystem
 import cv2
 import numpy as np
@@ -19,7 +25,7 @@ import numpy as np
 
 # Paths to vocabulary and settings:
 VOC = str(ORB / r"Vocabulary\ORBvoc.txt")  # adjust if your file lives elsewhere
-SET = str(ROOT / r"settings_overwatch_1080p.yaml")
+SET = str(ROOT / r"configs\camera.yaml")
 
 # Build SLAM (no Pangolin viewer from our C++ bridge)
 slam = SlamSystem(VOC, SET, False)
